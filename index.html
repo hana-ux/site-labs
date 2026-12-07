@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hanalabs — germinating</title>
+<meta name="description" content="A slow workbench for apps, code and half-finished ideas. Nothing has bloomed yet.">
+<meta name="theme-color" content="#fcfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151314" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22%23e38fa8%22%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%228.5%22%20rx%3D%225.2%22%20ry%3D%227%22%20transform%3D%22rotate%280%2016%2016%29%22/%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%228.5%22%20rx%3D%225.2%22%20ry%3D%227%22%20transform%3D%22rotate%2872%2016%2016%29%22/%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%228.5%22%20rx%3D%225.2%22%20ry%3D%227%22%20transform%3D%22rotate%28144%2016%2016%29%22/%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%228.5%22%20rx%3D%225.2%22%20ry%3D%227%22%20transform%3D%22rotate%28216%2016%2016%29%22/%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%228.5%22%20rx%3D%225.2%22%20ry%3D%227%22%20transform%3D%22rotate%28288%2016%2016%29%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%223.4%22%20fill%3D%22%23b54f6e%22/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #fcfaf8;
+    --ink: #231e20;
+    --muted: #7d7577;
+    --line: #ece4e3;
+    --leaf: #eaa6b9;
+    --leaf-ink: #c4627f;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151314; --ink: #ece7e8; --muted: #908a8c; --line: #2c2729; --leaf: #f0b8c8; --leaf-ink: #f4c3d1; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: var(--serif); font-size: 18px; line-height: 1.6;
+    min-height: 100vh; display: flex; justify-content: center;
+    padding: clamp(1.5rem, 6vw, 5rem) 1.5rem;
+  }
+  main { width: 100%; max-width: 38rem; display: flex; flex-direction: column; gap: 3.5rem; }
+
+  .mono { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.02em; color: var(--muted); }
+
+  header { display: flex; justify-content: space-between; align-items: center; }
+  header .mark { color: var(--ink); display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.9rem; }
+  .flower { width: 26px; height: 26px; transition: transform 0.8s ease; }
+  .flower .petals { fill: var(--leaf); }
+  .flower .core { fill: var(--leaf-ink); }
+  .mark:hover .flower { transform: rotate(72deg); }
+  .status::before {
+    content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--leaf); margin-right: 0.5em; vertical-align: 1px;
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse { 50% { opacity: 0.25; } }
+
+  .hero { display: grid; grid-template-columns: auto 1fr; gap: 1.75rem; align-items: end; }
+  .sprout { width: 64px; height: 96px; overflow: visible; }
+  .sprout path { stroke: var(--leaf); stroke-width: 2.4; fill: none; stroke-linecap: round; }
+  .sprout .stem { stroke-dasharray: 70; stroke-dashoffset: 70; animation: grow 1.6s ease-out 0.2s forwards; }
+  .sprout .leaf { stroke-dasharray: 60; stroke-dashoffset: 60; animation: grow 1.2s ease-out forwards; }
+  .sprout .l1 { animation-delay: 1.3s; }
+  .sprout .l2 { animation-delay: 1.7s; }
+  .sprout .soil { stroke: var(--muted); stroke-dasharray: 2 5; }
+  @keyframes grow { to { stroke-dashoffset: 0; } }
+
+  h1 { font-weight: 400; font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.1; letter-spacing: -0.01em; }
+  h1 em { color: var(--leaf-ink); }
+  .lede { margin-top: 1.25rem; color: var(--muted); max-width: 32rem; }
+
+  h2 { font-family: var(--mono); font-weight: 400; font-size: 0.78rem; text-transform: lowercase;
+       color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 0.6rem; margin-bottom: 0.4rem; }
+
+  .shelves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .shelf { border: 1px dashed var(--line); border-radius: 4px; padding: 1rem 0.9rem 0.9rem; }
+  .shelf b { display: block; font-weight: 400; font-size: 1.05rem; }
+  .shelf span { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+
+  ol.log { list-style: none; }
+  ol.log li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: 0.55rem 0;
+              border-bottom: 1px solid var(--line); font-size: 0.98rem; }
+  ol.log time, ol.log .when { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); padding-top: 0.25rem; }
+  ol.log .live { color: var(--leaf-ink); }
+  ol.log .faded { color: var(--muted); }
+
+  footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+
+  @media (max-width: 520px) {
+    .shelves { grid-template-columns: 1fr; }
+    .hero { grid-template-columns: 1fr; }
+    .sprout { width: 48px; height: 72px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; }
+    .sprout path { stroke-dashoffset: 0 !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="mono">
+    <span class="mark"><svg class="flower" viewBox="0 0 32 32" aria-hidden="true"><g class="petals"><ellipse cx="16" cy="8.5" rx="5.2" ry="7" transform="rotate(0 16 16)"/><ellipse cx="16" cy="8.5" rx="5.2" ry="7" transform="rotate(72 16 16)"/><ellipse cx="16" cy="8.5" rx="5.2" ry="7" transform="rotate(144 16 16)"/><ellipse cx="16" cy="8.5" rx="5.2" ry="7" transform="rotate(216 16 16)"/><ellipse cx="16" cy="8.5" rx="5.2" ry="7" transform="rotate(288 16 16)"/></g><circle class="core" cx="16" cy="16" r="3.4"/></svg>hanalabs.dev</span>
+    <span class="status">germinating</span>
+  </header>
+
+  <section class="hero">
+    <svg class="sprout" viewBox="0 0 64 96" aria-hidden="true">
+      <path class="soil" d="M4 92 H60"/>
+      <path class="stem" d="M32 92 C32 75 31 60 32 44"/>
+      <path class="leaf l1" d="M32 58 C24 58 12 52 10 40 C22 40 30 47 32 58"/>
+      <path class="leaf l2" d="M32 46 C36 34 46 26 58 26 C56 40 44 46 32 46"/>
+    </svg>
+    <div>
+      <h1>Nothing here has <em>bloomed</em> yet.</h1>
+      <p class="lede">A slow workbench for apps, code and half-formed ideas. Things get planted here first, and go out into the world once they can stand on their own.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>// shelves</h2>
+    <div class="shelves">
+      <div class="shelf"><b>apps</b><span>0 · seeded</span></div>
+      <div class="shelf"><b>code</b><span>0 · seeded</span></div>
+      <div class="shelf"><b>notes</b><span>0 · seeded</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>// bench log</h2>
+    <ol class="log">
+      <li><span class="when live">running</span><span>This page. A pot, some soil, and a label.</span></li>
+      <li><time datetime="2026-12">2026.12</time><span>Domain claimed. Bench cleared.</span></li>
+      <li><span class="when">next</span><span class="faded">First specimen — to be decided.</span></li>
+    </ol>
+  </section>
+
+  <footer class="mono">
+    <span>tended by hana</span>
+    <span>no cms · no trackers · one file</span>
+  </footer>
+
+</main>
+</body>
+</html>
